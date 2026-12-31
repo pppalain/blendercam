@@ -3,10 +3,20 @@
 'CAM Operation Setup' panel in Properties > Render
 """
 
+import os
+from pathlib import Path
+
 import bpy
 from bpy.types import Panel
 
+from ..icons import preview_collections
 from .parent_panel import CAMParentPanel
+
+from ... import __package__ as base_package
+
+from ..t3dn_bip import previews
+
+collection = previews.new(max_size=(2048, 2048))
 
 
 class CAM_OPERATION_PROPERTIES_Panel(CAMParentPanel, Panel):
@@ -36,12 +46,22 @@ class CAM_OPERATION_PROPERTIES_Panel(CAMParentPanel, Panel):
         layout.use_property_split = True
         layout.use_property_decorate = False
 
+        addon_prefs = context.preferences.addons[base_package].preferences
+        large_icons = addon_prefs.large_icons
+        icon_scale_factor = addon_prefs.icon_scale_factor
+
         col = layout.column(align=True)
         col.scale_y = 1.2
 
         # Machine Axis Count
         if self.level >= 2:
             col.prop(self.op, "machine_axes", text="Axis Count")
+
+        folder = Path(__file__).parent.parent / "icons"
+        filepath = os.path.join(folder, f"StrategyIcon_{self.op.strategy.strip().title()}.png")
+        name = bpy.path.basename(filepath)
+        preview = collection.load_safe(name, filepath, "IMAGE")
+        icon_id = preview.icon_id
 
         # Strategy
         if self.op.machine_axes == "4":
@@ -56,11 +76,17 @@ class CAM_OPERATION_PROPERTIES_Panel(CAMParentPanel, Panel):
             col.prop(self.op, "rotary_axis_1")
             col.prop(self.op, "rotary_axis_2")
         else:
-            col.prop(self.op, "strategy")
+            col.prop(self.op, "strategy", icon_value=icon_id if not large_icons else 0)
 
         # Individual Strategy Settings
         box = layout.box()
         box.label(text=self.op.strategy.title(), icon="SETTINGS")
+
+        if large_icons:
+            box.template_icon(
+                icon_value=icon_id,
+                scale=icon_scale_factor,
+            )
 
         # Cutout Options
         if self.op.strategy in ["CUTOUT"]:

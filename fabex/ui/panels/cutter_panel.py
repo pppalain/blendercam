@@ -3,6 +3,8 @@
 'CAM Cutter' panel in Properties > Render
 """
 
+import os
+from pathlib import Path
 import textwrap
 
 import bpy
@@ -10,6 +12,12 @@ from bpy.types import Panel
 
 from ..icons import preview_collections
 from .parent_panel import CAMParentPanel
+
+from ... import __package__ as base_package
+
+from ..t3dn_bip import previews
+
+collection = previews.new(max_size=(2048, 2048))
 
 
 class CAM_CUTTER_Panel(CAMParentPanel, Panel):
@@ -33,16 +41,20 @@ class CAM_CUTTER_Panel(CAMParentPanel, Panel):
         layout.use_property_split = True
         layout.use_property_decorate = False
 
+        addon_prefs = context.preferences.addons[base_package].preferences
+        large_icons = addon_prefs.large_icons
+        icon_scale_factor = addon_prefs.icon_scale_factor
+
         fabex_icons = preview_collections["FABEX"]
         cutter_icons = {
-            "END": "EndMillIcon",
-            "BALLNOSE": "BallnoseIcon",
-            "BULLNOSE": "BullnoseIcon",
-            "VCARVE": "VCarveIcon",
-            "BALLCONE": "BallconeIcon",
-            "CYLCONE": "CylinderConeIcon",
-            "LASER": "LaserPlasmaIcon",
-            "PLASMA": "LaserPlasmaIcon",
+            "END": "CutterIcon_End",
+            "BALLNOSE": "CutterIcon_Ballnose",
+            "BULLNOSE": "CutterIcon_Bullnose",
+            "VCARVE": "CutterIcon_VCarve",
+            "BALLCONE": "CutterIcon_Ballcone",
+            "CYLCONE": "CutterIcon_CylinderCone",
+            "LASER": "CutterIcon_LaserPlasma",
+            "PLASMA": "CutterIcon_LaserPlasma",
             "CUSTOM": "FabexCNC_Logo",
         }
 
@@ -64,12 +76,24 @@ class CAM_CUTTER_Panel(CAMParentPanel, Panel):
         box = layout.box()
         col = box.column(align=True)
 
+        folder = Path(__file__).parent.parent / "icons"
+        filepath = os.path.join(folder, f"{cutter_icons[self.op.cutter_type]}.png")
+        name = bpy.path.basename(filepath)
+        preview = collection.load_safe(name, filepath, "IMAGE")
+        icon_id = preview.icon_id
+
+        if large_icons:
+            col.template_icon(
+                icon_value=icon_id,
+                scale=icon_scale_factor,
+            )
+
         # Cutter Type
         col.prop(
             self.op,
             "cutter_type",
             text="Type",
-            icon_value=fabex_icons[cutter_icons[self.op.cutter_type]].icon_id,
+            icon_value=icon_id if not large_icons else 0,
         )
 
         # Ball Radius
