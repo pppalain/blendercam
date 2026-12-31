@@ -4,6 +4,10 @@ from pathlib import Path
 import bpy
 import bpy.utils.previews
 
+from ..t3dn_bip import previews
+
+collection = previews.new(max_size=(2048, 2048))
+
 preview_collections = {}
 
 

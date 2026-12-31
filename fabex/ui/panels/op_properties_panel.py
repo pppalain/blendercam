@@ -9,14 +9,10 @@ from pathlib import Path
 import bpy
 from bpy.types import Panel
 
-from ..icons import preview_collections
+from ..icons import collection, preview_collections
 from .parent_panel import CAMParentPanel
 
 from ... import __package__ as base_package
-
-from ..t3dn_bip import previews
-
-collection = previews.new(max_size=(2048, 2048))
 
 
 class CAM_OPERATION_PROPERTIES_Panel(CAMParentPanel, Panel):
