@@ -124,6 +124,10 @@ async def get_path(context, operation):
         await get_path_3_axis(context, operation)  # TODO RENAME THIS
         cleanup_indexed(operation)  # TODO RENAME THIS
 
+    if operation.max_z == operation.min_z:
+        message = "Operation Start and End Depth are set to the same value. Check Operation Depth."
+        raise CamException(message)
+
     # export gcode if automatic.
     if operation.auto_export:
         path_name = context.scene.cam_names.path_name_full

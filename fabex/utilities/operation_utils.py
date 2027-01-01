@@ -516,6 +516,7 @@ def update_zbuffer_image(self, context):
     Args:
         context (bpy.context): The current Blender context.
     """
+    scene = context.scene
     if (
         not hasattr(scene, "cam_operations")
         or len(scene.cam_operations) == 0

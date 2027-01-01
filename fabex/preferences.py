@@ -6,6 +6,7 @@ Class to store all Addon preferences.
 from bpy.props import (
     BoolProperty,
     EnumProperty,
+    IntProperty,
     StringProperty,
 )
 from bpy.types import AddonPreferences
@@ -311,6 +312,19 @@ class CamAddonPreferences(AddonPreferences):
         default=True,
     )
 
+    large_icons: BoolProperty(
+        name="Larger Icons",
+        description="Shows larger icons for Cutter and Operation Strategy",
+        default=True,
+    )
+
+    icon_scale_factor: IntProperty(
+        name="Icon Scale",
+        default=4,
+        min=1,
+        max=4,
+    )
+
     def draw(self, context):
         layout = self.layout
         layout.use_property_split = True
@@ -334,6 +348,10 @@ class CamAddonPreferences(AddonPreferences):
             col = panel.column(align=True)
             col.label(text="Warning Popups", icon="WINDOW")
             col.prop(self, "show_popups")
+            col = panel.column(align=True)
+            col.label(text="Cutter / Strategy Icons", icon="MONKEY")
+            col.prop(self, "large_icons")
+            col.prop(self, "icon_scale_factor")
 
         # Colors Dropdown
         header, panel = col.panel("Colors", default_closed=True)

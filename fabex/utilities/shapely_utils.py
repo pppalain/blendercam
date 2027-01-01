@@ -18,7 +18,6 @@ from shapely.validation import explain_validity
 from mathutils import Vector
 import warnings
 
-
 try:
     import bl_ext.blender_org.simplify_curves_plus as curve_simplify
 except ImportError:
@@ -257,10 +256,11 @@ def shapely_validate(chunks):
                             rv3d = space.region_3d
                             rv3d.view_distance *= 0.01
                     warnings.warn(f"Invalid curve geometry: {validity_error}")
-                    #raise CamException(f"Invalid curve geometry: {validity_error}")
+                    # raise CamException(f"Invalid curve geometry: {validity_error}")
         else:
             ch.poly = Polygon()
     return validity_error
+
 
 # this does more cleve chunks to Poly with hierarchies... ;)
 def chunks_to_shapely(chunks):
@@ -268,9 +268,7 @@ def chunks_to_shapely(chunks):
     validity_error = shapely_validate(chunks)
 
     if validity_error != "Valid Geometry":
-        raise CamException(
-            f"Invalid curve geometry: {validity_error}"
-        )
+        raise CamException(f"Invalid curve geometry: {validity_error}")
 
     for ppart in chunks:  # then add hierarchy relations
         for ptest in chunks:

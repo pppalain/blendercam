@@ -13,6 +13,8 @@ from mathutils import (
     Vector,
 )
 
+from .. import __package__ as base_package
+
 from ..chunk_builder import (
     CamPathChunk,
     CamPathChunkBuilder,
@@ -141,14 +143,14 @@ def get_strategy_list(scene, context):
             "CUTOUT",
             "Profile (Cutout)",
             "Cut the silhouette with offset",
-            fabex_icons["ProfileCutoutIcon"].icon_id,  #  "MOD_SKIN",
+            fabex_icons["StrategyIcon_Cutout"].icon_id,  #  "MOD_SKIN",
             0,
         ),
         (
             "POCKET",
             "Pocket",
             "Pocket operation",
-            fabex_icons["PocketIcon"].icon_id,  #  "CLIPUV_DEHLT",
+            fabex_icons["StrategyIcon_Pocket"].icon_id,  #  "CLIPUV_DEHLT",
             1,
         ),
         (
@@ -162,14 +164,14 @@ def get_strategy_list(scene, context):
             "PARALLEL",
             "Parallel",
             "Parallel lines on any angle",
-            fabex_icons["ParallelIcon"].icon_id,  #  "SNAP_EDGE",
+            fabex_icons["StrategyIcon_Parallel"].icon_id,  #  "SNAP_EDGE",
             3,
         ),
         (
             "CROSS",
             "Cross",
             "Cross paths",
-            fabex_icons["CrossIcon"].icon_id,  #  "ADD",
+            fabex_icons["StrategyIcon_Cross"].icon_id,  #  "ADD",
             4,
         ),
         # (
@@ -183,21 +185,21 @@ def get_strategy_list(scene, context):
             "BLOCK",
             "Block",
             "Block path",
-            fabex_icons["BlockIcon"].icon_id,  # "META_PLANE",
+            fabex_icons["StrategyIcon_Block"].icon_id,  # "META_PLANE",
             5,
         ),
         (
             "SPIRAL",
             "Spiral",
             "Spiral path",
-            fabex_icons["SpiralIcon"].icon_id,  # "FORCE_VORTEX",
+            fabex_icons["StrategyIcon_Spiral"].icon_id,  # "FORCE_VORTEX",
             6,
         ),
         (
             "CIRCLES",
             "Circles",
             "Circles path",
-            fabex_icons["CirclesIcon"].icon_id,  # "ONIONSKIN_ON",
+            fabex_icons["StrategyIcon_Circles"].icon_id,  # "ONIONSKIN_ON",
             7,
         ),
         (
@@ -218,7 +220,7 @@ def get_strategy_list(scene, context):
             "WATERLINE",
             "Waterline - Roughing (Below Z0)",
             "Waterline paths - constant z below zero",
-            fabex_icons["WaterlineIcon"].icon_id,  # "MOD_OCEAN",
+            fabex_icons["StrategyIcon_Waterline"].icon_id,  # "MOD_OCEAN",
             10,
         ),
         (
@@ -236,7 +238,13 @@ def get_strategy_list(scene, context):
             12,
         ),
     ]
-    return items
+
+    no_icons = [item[:2] for item in items]
+
+    addon_prefs = context.preferences.addons[base_package].preferences
+    large_icons = addon_prefs.large_icons
+
+    return no_icons if large_icons else items
 
 
 def update_exact_mode(self, context):

@@ -356,7 +356,6 @@ async def _calc_path(operator, context):
 
     path_name = s.cam_names.path_name_full
     mesh = bpy.data.meshes.get(path_name)
-
     if mesh:
         bpy.data.meshes.remove(mesh)
 
@@ -533,11 +532,21 @@ class CalculatePath(Operator, AsyncOperatorMixin):
                 gcode_text.from_string(f.read())
 
         try:
-            areas = bpy.data.workspaces["Scripting"].screens["Scripting"].areas
-            text_editor = next(area.spaces[0] for area in areas if area.type == "TEXT_EDITOR")
+            try:
+                text_editor_area = next(
+                    area
+                    for area in bpy.context.workspace.screens[0].areas
+                    if area.type == "TEXT_EDITOR"
+                )
+                text_editor_space = text_editor_area.spaces[0]
+            except:
+                areas = bpy.data.workspaces["Scripting"].screens["Scripting"].areas
+                text_editor_space = next(
+                    area.spaces[0] for area in areas if area.type == "TEXT_EDITOR"
+                )
 
-            with context.temp_override(space=text_editor):
-                text_editor.text = gcode_text
+            with context.temp_override(space=text_editor_space):
+                text_editor_space.text = gcode_text
 
         except (KeyError, StopIteration, IndexError):
             pass

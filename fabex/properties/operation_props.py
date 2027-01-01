@@ -149,7 +149,79 @@ class CAM_OPERATION_Properties(PropertyGroup):
     )
     strategy: EnumProperty(
         name="Strategy",
-        items=get_strategy_list,
+        # items=get_strategy_list,
+        items=[
+            (
+                "CUTOUT",
+                "Profile (Cutout)",
+                "Cut the silhouette with offset",
+            ),
+            (
+                "POCKET",
+                "Pocket",
+                "Pocket operation",
+            ),
+            (
+                "DRILL",
+                "Drill",
+                "Drill operation",
+            ),
+            (
+                "PARALLEL",
+                "Parallel",
+                "Parallel lines on any angle",
+            ),
+            (
+                "CROSS",
+                "Cross",
+                "Cross paths",
+            ),
+            # (
+            #     "PENCIL",
+            #     "Pencil",
+            #     "Pencil path",
+            # ),
+            (
+                "BLOCK",
+                "Block",
+                "Block path",
+            ),
+            (
+                "SPIRAL",
+                "Spiral",
+                "Spiral path",
+            ),
+            (
+                "CIRCLES",
+                "Circles",
+                "Circles path",
+            ),
+            (
+                "OUTLINEFILL",
+                "Outline Fill",
+                "Detect outline and fill it with paths as pocket. Then sample these paths on the 3d surface",
+            ),
+            (
+                "CARVE",
+                "Project Curve to Surface",
+                "Engrave the curve path to surface",
+            ),
+            (
+                "WATERLINE",
+                "Waterline - Roughing (Below Z0)",
+                "Waterline paths - constant z below zero",
+            ),
+            (
+                "CURVE",
+                "Curve to Path",
+                "Curve object gets converted directly to path",
+            ),
+            (
+                "MEDIAL_AXIS",
+                "Medial Axis (V-Carve)",
+                "Medial axis, must be used with V or ball cutter, for engraving various width shapes with a single stroke ",
+            ),
+        ],
         description="Strategy",
         update=update_strategy,
     )

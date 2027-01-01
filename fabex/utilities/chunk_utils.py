@@ -1003,7 +1003,7 @@ async def connect_chunks_low(chunks, o):
     if o.movement.merge_distance > 0:
         mergedist = o.movement.merge_distance
 
-    #mergedist = min(mergedist, o.cutter_diameter)
+    # mergedist = min(mergedist, o.cutter_diameter)
     # mergedist=10
     lastch = None
     len(chunks)

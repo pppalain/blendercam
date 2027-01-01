@@ -49,6 +49,44 @@ class CAM_MATERIAL_Properties(PropertyGroup):
         ),
     )
 
+    material_type: EnumProperty(
+        name="Material Type",
+        description="Type of stock material to be milled: soft/hardwood, soft/hard metal, plastic",
+        default="SOFTWOOD",
+        items=(
+            (
+                "SOFTWOOD",
+                "Softwood",
+                "Solid/Ply wood, e.g.: Pine, Spruce, Fir, Cedar, Larch, Hemlock etc.",
+            ),
+            (
+                "HARDWOOD",
+                "Hardwood",
+                "Solid/Ply wood, e.g.: Maple, Birch, Ash, Beech, Ebony, Elm, Walnut etc.",
+            ),
+            (
+                "SOFTMETAL",
+                "Soft Metal",
+                "Softer metals, e.g.: Aluminum, Copper, Brass etc.",
+            ),
+            (
+                "HARDMETAL",
+                "Hard Metal",
+                "Harder metals, e.g.: Iron, Steel, Stainless etc.",
+            ),
+            (
+                "PLASTIC",
+                "Plastic",
+                "Acrylic, PVC, HDPE, Acetal/Delrin",
+            ),
+            # (
+            #     "HARDPLASTIC",
+            #     "Hard Plastic",
+            #     "Manually enter the dimensions and origin point of the stock material",
+            # ),
+        ),
+    )
+
     estimate_from_model: BoolProperty(
         name="Estimate Cut Area from Model",
         description="Estimate cut area based on model geometry",
