@@ -99,6 +99,8 @@ def numpy_to_image(a: np.ndarray, iname: str) -> bpy.types.Image:
 
             if image.size[0] == width and image.size[1] == height:
                 return image
+            else:
+                bpy.data.images.remove(image)
 
         return None
 
