@@ -109,8 +109,8 @@ jobs:
       uses: actions/upload-artifact@v4
       if: always()
       with:
-        name: fabex-${{ env.VERSION_TAG }}-blender-${{matrix.blender_version}}-${{ env.OS }}_${{env.ARCH}}
-        path: ./fabex-${{ env.VERSION_TAG }}-blender-${{matrix.blender_version}}-${{ env.OS }}_${{env.ARCH}}.zip
+        name: fabex-${{ env.VERSION_TAG }}-blender-${{matrix.blender_version}}-linux_x64
+        path: ./fabex-${{ env.VERSION_TAG }}-blender-${{matrix.blender_version}}-linux_x64.zip
 
     # Upload the Windows Extension file for download
     - name: Upload Windows Build
